@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2a2018">
+<title>邱美慈 中提琴畢業音樂會 節目冊</title>
+<meta name="description" content="國立陽明交通大學音樂研究所 邱美慈中提琴畢業音樂會節目冊（地圖版）">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#efe0bd;--paper2:#e3cf9f;--ink:#3b2a1a;--ink2:#6a4e30;--line:#5a4026;--red:#7a2e1f;--card:#f8edd2;}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;background:#2a2018;}
+body{font-family:'Noto Serif TC','Songti TC','PMingLiU','Noto Serif CJK TC',serif;color:var(--ink);}
+.sheet{position:relative;width:100%;max-width:430px;margin:0 auto;min-height:100vh;
+  background:
+    radial-gradient(ellipse at 25% 8%,rgba(255,250,230,.6),transparent 60%),
+    radial-gradient(ellipse at 85% 92%,rgba(120,80,30,.2),transparent 55%),
+    radial-gradient(ellipse at 5% 60%,rgba(110,70,25,.14),transparent 40%),
+    linear-gradient(160deg,var(--paper),var(--paper2));
+  box-shadow:inset 0 0 70px rgba(90,60,20,.38), 0 0 30px rgba(0,0,0,.5);}
+.sheet::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;mix-blend-mode:multiply;
+  background-image:repeating-linear-gradient(0deg,rgba(90,60,20,.05) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(90,60,20,.04) 0 1px,transparent 1px 4px);}
+[hidden]{display:none!important;}
+
+/* 封面 */
+.cover{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:48px 26px;gap:10px;}
+.foldline{position:absolute;left:0;right:0;height:1px;background:rgba(90,60,20,.18);box-shadow:0 1px 0 rgba(255,250,230,.55);}
+.eyebrow{letter-spacing:.35em;font-size:13px;color:var(--ink2);}
+.covertitle{font-size:34px;line-height:1.35;margin:6px 0 2px;font-weight:700;letter-spacing:.12em;}
+.coversub{font-size:16px;letter-spacing:.25em;}
+.rule{width:120px;height:1px;background:var(--line);margin:10px auto;position:relative;}
+.rule::after{content:"";position:absolute;left:50%;top:-3px;width:7px;height:7px;border:1px solid var(--line);transform:translateX(-50%) rotate(45deg);background:var(--paper);}
+.info{font-size:15px;line-height:2;}
+button{font-family:inherit;color:inherit;}
+.phrase{margin-top:22px;font-size:20px;letter-spacing:.14em;padding:13px 18px;border:1.5px solid var(--line);border-radius:4px;background:rgba(255,248,225,.55);cursor:pointer;box-shadow:0 2px 0 rgba(90,60,20,.25);transition:transform .15s ease, background .2s ease;}
+.phrase:active{transform:scale(.97);background:#fff8e1;}
+.small{font-size:12.5px;color:var(--ink2);line-height:1.6;}
+.typein{margin-top:12px;display:flex;gap:6px;width:100%;max-width:300px;}
+.typein input{flex:1;min-width:0;font-family:inherit;font-size:16px;padding:9px 10px;border:1px solid var(--ink2);border-radius:3px;background:rgba(255,250,235,.7);color:var(--ink);}
+.typein button{font-size:14px;padding:8px 14px;border:1px solid var(--line);background:var(--line);color:#f6ead0;border-radius:3px;cursor:pointer;}
+.hint{min-height:1.2em;}
+
+/* 地圖：預設完全可見；動畫只是加上去的效果 */
+.map{position:relative;opacity:1;transform:none;padding-bottom:10px;}
+.map.unfold{animation:unfold 1.1s cubic-bezier(.2,.8,.2,1);}
+@keyframes unfold{0%{opacity:.0;transform:translateY(18px) scaleY(.96);transform-origin:top center;}100%{opacity:1;transform:none;}}
+.map.fold{animation:fold .55s ease-in forwards;}
+@keyframes fold{0%{opacity:1;transform:none;}100%{opacity:0;transform:translateY(12px);}}
+.cover.arrive{animation:arrive .6s ease-out;}
+@keyframes arrive{0%{opacity:.0;}100%{opacity:1;}}
+
+.maphead{text-align:center;padding:34px 20px 6px;}
+.maphead h1{font-size:30px;letter-spacing:.22em;margin:6px 0;font-weight:700;}
+.svgmap{display:block;width:100%;height:auto;}
+
+/* 腳印：預設可見，動畫從透明浮現，不加 fill-mode，動畫沒跑也看得到 */
+.fp{opacity:.82;}
+.map.walk .fp{animation:step .55s ease-out;}
+@keyframes step{0%{opacity:0;}100%{opacity:.82;}}
+.loc{cursor:pointer;outline:none;}
+.loc .ring{fill:rgba(255,248,225,.8);stroke:var(--line);stroke-width:1.4;transition:fill .25s ease, stroke .25s ease;}
+.loc.on .ring{fill:#f7e7bf;stroke:var(--red);stroke-width:2.4;}
+.loc:focus-visible .ring{stroke:var(--red);stroke-width:2.4;}
+.loc .pulse{opacity:0;transform-box:fill-box;transform-origin:center;}
+.map.walk .loc .pulse{animation:pulse 2.6s ease-out infinite;}
+@keyframes pulse{0%{opacity:.55;transform:scale(1);}100%{opacity:0;transform:scale(1.8);}}
+
+.teaser{margin:10px 16px;padding:14px 16px;border:1.3px dashed var(--line);text-align:center;background:rgba(255,249,232,.45);}
+.teaser p{margin:4px 0;font-size:16px;}
+.list{padding:6px 16px 20px;display:flex;flex-direction:column;gap:14px;}
+.card{border:1.3px solid var(--line);border-radius:3px;background:rgba(255,249,232,.55);position:relative;scroll-margin-top:14px;transition:border-color .25s ease, box-shadow .25s ease;}
+.card.on{border:2px solid var(--red);box-shadow:0 2px 10px rgba(90,60,20,.18);}
+.card::before,.card::after{content:"";position:absolute;width:14px;height:14px;border:1px solid var(--ink2);opacity:.7;pointer-events:none;}
+.card::before{left:5px;top:5px;border-right:none;border-bottom:none;}
+.card::after{right:5px;bottom:5px;border-left:none;border-top:none;}
+.cardbtn{width:100%;text-align:left;background:none;border:none;padding:16px 18px;cursor:pointer;display:flex;gap:12px;align-items:flex-start;}
+.num{font-size:22px;line-height:1;color:var(--red);min-width:26px;padding-top:2px;}
+.ct{font-size:13px;color:var(--ink2);letter-spacing:.08em;}
+.tt{font-size:18px;font-weight:700;line-height:1.4;margin:2px 0;}
+.chev{margin-left:auto;font-size:13px;color:var(--ink2);padding-top:6px;white-space:nowrap;}
+.body{padding:0 18px 18px 56px;}
+.body.bloom{animation:bloom .8s ease-out;}
+@keyframes bloom{0%{opacity:.0;filter:blur(3px);}100%{opacity:1;filter:none;}}
+.mv{font-size:14px;line-height:1.8;margin:4px 0 10px;padding-left:0;list-style:none;}
+.note{font-size:15.5px;line-height:1.95;text-align:justify;margin:8px 0;}
+.ink{opacity:1;}
+.body.bloom .ink{animation:ink .9s ease-out;}
+@keyframes ink{0%{opacity:0;filter:blur(4px);}60%{opacity:.85;}100%{opacity:1;filter:none;}}
+.more{margin-top:6px;}
+.more.bloom{animation:bloom .8s ease-out;}
+.morebtn{font-size:14px;background:none;border:none;border-bottom:1px dashed var(--ink2);color:var(--red);padding:2px 0;cursor:pointer;}
+.sec{padding:18px 22px;text-align:center;}
+.sec h2{font-size:19px;letter-spacing:.25em;margin:0 0 8px;}
+.sec p{font-size:15px;line-height:1.9;margin:4px 0;}
+.closebtn{display:block;margin:18px auto 26px;font-size:18px;letter-spacing:.3em;padding:11px 28px;border:1.5px solid var(--line);background:rgba(255,248,225,.55);border-radius:4px;cursor:pointer;box-shadow:0 2px 0 rgba(90,60,20,.25);}
+.closebtn:active{transform:scale(.97);}
+.foot{font-size:11.5px;color:var(--ink2);text-align:center;padding:0 20px 28px;line-height:1.6;}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;}
+  .fp{opacity:.82!important;}
+  .map,.cover,.body,.more,.ink{opacity:1!important;filter:none!important;transform:none!important;}
+  .loc .pulse{display:none;}
+}
+</style>
+</head>
+<body>
+<main class="sheet">
+  <!-- 封面 -->
+  <section class="cover" id="cover" aria-label="節目冊封面">
+    <div class="foldline" style="top:33%"></div>
+    <div class="foldline" style="top:66%"></div>
+    <div class="eyebrow">國立陽明交通大學音樂研究所</div>
+    <h1 class="covertitle">邱美慈<br>中提琴畢業音樂會</h1>
+    <div class="coversub">節 目 冊</div>
+    <div class="rule"></div>
+    <div class="info">
+      中提琴｜邱美慈<br>
+      鋼琴｜待定<br>
+      日期｜待定<br>
+      地點｜國立陽明交通大學 人社三館 HC105 演講廳
+    </div>
+    <button type="button" class="phrase" id="unlockBtn">「我在此鄭重發誓我不懷好意」</button>
+    <div class="small">輕觸上面的句子，打開節目冊地圖</div>
+    <div class="typein">
+      <input id="phraseInput" type="text" aria-label="輸入密語" placeholder="或在這裡寫下密語" autocomplete="off" enterkeyhint="go">
+      <button type="button" id="phraseGo">開啟</button>
+    </div>
+    <div class="small hint" id="hint" aria-live="polite"></div>
+  </section>
+
+  <!-- 地圖 -->
+  <section class="map" id="map" aria-label="曲目地圖" hidden>
+    <header class="maphead">
+      <div class="eyebrow">邱美慈 中提琴畢業音樂會</div>
+      <h1>曲目地圖</h1>
+      <div class="small">沿著腳印依序走訪五個地點，輕觸地點或下方曲目閱讀曲解</div>
+    </header>
+
+    <svg class="svgmap" viewBox="0 0 330 900" role="img" aria-label="曲目地圖">
+      <g fill="none" stroke="#5a4026" stroke-width="1" opacity="0.55">
+        <rect x="10" y="10" width="310" height="880"/>
+        <rect x="16" y="16" width="298" height="868" stroke-width="0.5"/>
+        <path d="M200 70 l8 -18 l8 18 z M212 76 l9 -22 l9 22 z M226 70 l7 -16 l7 16 z"/>
+        <path d="M20 200 q14 -30 28 0 M30 206 q12 -24 24 0 M40 330 q14 -30 28 0"/>
+        <path d="M236 470 v-34 h8 v-8 h6 v8 h8 v-8 h6 v8 h8 v34 z M250 470 v-14 h8 v14"/>
+        <path d="M22 640 q8 -6 16 0 t16 0 M26 652 q8 -6 16 0 t16 0"/>
+        <path d="M270 780 q8 -6 16 0 t16 0 M276 792 q8 -6 16 0 t16 0"/>
+        <circle cx="286" cy="118" r="16"/>
+        <circle cx="286" cy="118" r="12" stroke-width="0.5"/>
+        <path d="M286 100 l4 18 l-4 18 l-4 -18 z" fill="#5a4026"/>
+        <path d="M268 118 l18 -4 l18 4 l-18 4 z"/>
+        <path d="M22 880 q20 -10 40 0 t40 0"/>
+      </g>
+      <text x="286" y="92" text-anchor="middle" font-size="10" fill="#5a4026">N</text>
+      <path d="M72 118 C 150 140, 230 190, 258 268 S 150 360, 84 420 S 190 510, 252 566 S 170 660, 110 712 S 150 800, 170 846" fill="none" stroke="#6a4e30" stroke-width="1" stroke-dasharray="1 6" opacity="0.7"/>
+      <g id="footprints" fill="#3b2a1a"></g>
+      <circle cx="170" cy="846" r="5" fill="#7a2e1f"/>
+      <text x="170" y="870" text-anchor="middle" font-size="13" fill="#3b2a1a">終點｜謝幕</text>
+      <g id="locations"></g>
+    </svg>
+
+    <div class="teaser">
+      <div class="small" style="letter-spacing:.2em">同場加映</div>
+      <p>今晚也是美慈的 side project 發表會</p>
+      <div class="small">內容待公布</div>
+    </div>
+
+    <div class="list" id="cards"></div>
+
+    <div class="sec">
+      <div class="rule"></div>
+      <h2>演出者</h2>
+      <p>中提琴｜邱美慈</p>
+      <p>鋼琴｜待定</p>
+      <p class="small">演出者簡介：待補</p>
+    </div>
+    <div class="sec">
+      <div class="rule"></div>
+      <h2>致謝</h2>
+      <p class="small">待補</p>
+    </div>
+
+    <button type="button" class="closebtn" id="closeBtn">惡作劇完成</button>
+    <div class="foot">曲解改寫自美慈論文〈曲目解說（加長版）〉草案。地圖風格為向魔法地圖致敬的原創設計。</div>
+  </section>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  var PIECES = [
+    { no: "壹", composer: "約翰尼斯・布拉姆斯", title: "降E大調中提琴與鋼琴奏鳴曲第二號", sub: "作品120之2（原為豎笛而作，以中提琴演奏）", meta: "Johannes Brahms（1833–1897）｜1894",
+      movements: ["I. Allegro amabile", "II. Allegro appassionato", "III. Andante con moto – Allegro"], place: "對話廳", x: 72, y: 118,
+      short: "這首奏鳴曲原為豎笛與鋼琴而作，布拉姆斯同時提供了中提琴版本，因此演奏者要同時面對原作的管樂語法，以及弦樂聲部的重新安置。他並非中提琴家，寫作邏輯建立在聲部對話與動機銜接上：鋼琴與獨奏聲部在動機、節奏與和聲上彼此咬合，而非單向伴奏。中提琴版不宜只被視為豎笛版的替代品，而是另一種聲部平衡與音色敘事。",
+      more: ["詮釋可聚焦樂句呼吸與 hemiola（二對三的節奏重組）：當節奏重組發生在兩聲部交錯處，聽者會暫時失去單一拍感的安定，隨即在下一個銜接點重新對齊，這種「鬆開—再咬合」正是室內樂對話的聽覺證據。",
+             "演奏上要處理三件事：豎笛版的氣息長句轉為中提琴弓段後，如何仍維持樂句完整；中提琴的中聲部音色如何與鋼琴中高音區交錯；以及在力度與音色上區分「主導陳述」與「回應／補充」。"] },
+    { no: "貳", composer: "麗貝卡・克拉克", title: "《莫菲斯》（夢神）", sub: "中提琴與鋼琴", meta: "Rebecca Clarke（1886–1979）｜1917–1918",
+      movements: ["單樂章"], place: "夢之林", x: 258, y: 268,
+      short: "克拉克是二十世紀初重要的中提琴家兼作曲家。《莫菲斯》以希臘神話中掌管夢境的神祇為題，早期演出曾以筆名 Anthony Trent 示人。作品帶有德布西式印象主義與英國當代和聲的交會；鋼琴不以清晰的低音托住旋律，而以霧狀的和聲織體包圍中提琴，中提琴則多處於可歌唱卻不刺耳的中聲部，夢的意象來自音色與力度的限制。",
+      more: ["這首曲子是本場最直接的例證：中提琴不是被填入既有作品的外聲部，而是從中聲部位置、長時間維持的弱奏，以及近似華彩的自由伸展中，展現作曲者對自身樂器的設計。",
+             "詮釋上，弱奏仍要有核心；要與鋼琴的霧狀織體融合，避免中提琴突然站到前景；張力在少用強奏的前提下，改以音域擴張、節奏加密或和聲變濃來組織。"] },
+    { no: "參", composer: "謝爾蓋・普羅柯菲夫", title: "《羅密歐與茱麗葉》選曲", sub: "鮑里索夫斯基改編，中提琴與鋼琴", meta: "Sergei Prokofiev（1891–1953）｜芭蕾原作 1938",
+      movements: ["小步舞曲：賓客到場 Minuet (Arrival of the Guests)", "陽台場景 Balcony Scene", "羅密歐與茱麗葉見勞倫斯神父 Romeo and Juliet Meet Father Lorenzo", "騎士之舞 Dance of the Knights"],
+      moveNote: "選曲依 Notion 書目所列的 Sikorski 版（鮑里索夫斯基改編，四首）；實際演出選段待確認。",
+      place: "露臺花園", x: 84, y: 420,
+      short: "芭蕾《羅密歐與茱麗葉》以鮮明的角色性格著稱，人物辨識大量依賴配器色彩與織體厚度。縮編為中提琴與鋼琴後，這些原本由樂團完成的性格標記，必須改寫成弦樂可執行的音程、雙音、分句與音色。本場採用中提琴家鮑里索夫斯基（1900–1972）的改編，問題因此從「作曲者會不會拉中提琴」，轉成「改編者如何以中提琴思維重寫角色」。",
+      more: ["改編者不只是移調或縮編，而是重新設計雙音、音域與分句，使角色性格在失去管弦樂多聲部支撐後仍可辨識。",
+             "演奏應緊扣角色：各選段的節奏型、音程張力、運弓長度與音色如何對應人物或場景；鋼琴則補足和聲與節奏骨架，卻不淹沒中提琴的角色線。"] },
+    { no: "肆", composer: "約克・鮑恩", title: "中提琴與鋼琴幻想曲", sub: "作品54", meta: "York Bowen（1884–1961）｜1918",
+      movements: ["Poco adagio – Allegro vivo（單樂章）"], place: "幻想塔", x: 252, y: 566,
+      short: "鮑恩是英國鋼琴家兼作曲家，他的多首中提琴作品，與泰提斯推動中提琴獨奏地位的歷史密切相關。本曲雖名幻想曲，仍可辨識近似呈示、發展、再現的輪廓，「幻想」並非無形式，而是以自由的外衣承載可辨識的奏鳴曲思維。複合拍號與混合拍號造成律動錯位，半音化和聲則加強緊張度與色彩變化。",
+      more: ["鮑恩雖非職業中提琴家，卻透過與泰提斯的合作，把中提琴的音域、力度與炫技可能寫進作品。這與克拉克「自己寫給自己拉」形成對照：前者是外部專家知識進入寫作，後者是內部的身體知識直接進入作曲。",
+             "演奏上可突出段落對比與再現的辨識、複合拍號造成的律動錯位，以及鋼琴與中提琴在半音和聲中的平衡，避免鋼琴織體過厚掩蓋中聲部線條。"] },
+    { no: "伍", composer: "保羅・亨德密特", title: "F大調中提琴與鋼琴奏鳴曲", sub: "作品11之4", meta: "Paul Hindemith（1895–1963）｜1919",
+      movements: ["I. Fantasie. Ruhig", "II. Thema mit Variationen. Ruhig und einfach wie ein Volkslied", "III. Finale (mit Variationen). Sehr lebhaft"],
+      place: "連音迴廊", x: 110, y: 712,
+      short: "亨德密特本身是傑出的中提琴家，早期中提琴作品常被視為「會演奏者寫給會演奏者」的例證。第一樂章具幻想曲性格，並非典型奏鳴曲式的清晰切割；樂章之間以 attacca 不間斷銜接，使全曲時間感連成一氣。何處換氣、何處延續張力、何處以音色轉折代替停頓，都成為詮釋的決定。",
+      more: ["與克拉克相似，亨德密特的中提琴寫作直接反映身體與樂器的知識：音程進行、雙音的可能性，以及力度與音色的連續變化。",
+             "兩人同屬二十世紀初中提琴曲目的擴張期：亨德密特偏向結構實驗與連續的時間，克拉克偏向音色夢境與弱力度策略。當作曲者自己會拉中提琴，樂器便成為寫作思維的出發點。"] }
+  ];
+  var PHRASE = "我在此鄭重發誓我不懷好意";
+  // 事先算好的 42 個腳印：[x, y, 角度]
+  var STEPS = [[111.7,126.3,112],[131.4,146,116.2],[159,149.5,120.7],[175.3,172,125.7],[202,180.3,131.2],[213.6,205.5,137.4],[237.8,219.4,144.4],[243.1,246.7,152.2],[262.7,266.4,160.7],[256.4,292.9,187.9],[255.1,320.3,218.2],[229.3,330.8,234.2],[212.6,353,241.2],[184.9,356,244],[165.8,376.3,244.3],[138,378.8,242.7],[120.1,400.1,239.1],[92.9,406.2,232.9],[80.7,430.7,218.1],[65,453.1,164.6],[88.1,468.6,129.9],[103.9,491.4,120],[131.5,494.7,116.2],[150.7,514.9,115],[178.5,516.8,115.2],[197.5,537.2,117],[225.2,540.8,120.6],[241.2,563.5,127.8],[266.6,575.4,148.6],[260.7,601,201.5],[253.2,627.1,228.2],[226.4,634.8,236.8],[209.4,656.8,240.2],[181.8,660.8,241.1],[163.9,682.1,240.4],[136.5,686.8,237.9],[120.7,709.7,232.3],[94.9,720.7,216.1],[96.2,747.3,173.9],[97.6,774.3,142.8],[122.6,786.8,133.4],[135,811.6,132.6]];
+
+  var SVGNS = "http://www.w3.org/2000/svg";
+  var cover = document.getElementById("cover");
+  var map = document.getElementById("map");
+  var selected = -1;
+  var reduced = false;
+  try { reduced = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); } catch (e) { reduced = false; }
+
+  function el(tag, attrs, text) {
+    var n = document.createElementNS(SVGNS, tag);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  // 腳印
+  var fpRoot = document.getElementById("footprints");
+  STEPS.forEach(function (s, i) {
+    var g = el("g", { "class": "fp", transform: "translate(" + s[0] + " " + s[1] + ") rotate(" + s[2] + ")" });
+    g.style.animationDelay = (900 + i * 110) + "ms";
+    g.appendChild(el("ellipse", { cx: 0, cy: -2.2, rx: 2.1, ry: 4.2 }));
+    g.appendChild(el("ellipse", { cx: 0, cy: 3.4, rx: 1.5, ry: 1.7 }));
+    fpRoot.appendChild(g);
+  });
+
+  // 地點
+  var locRoot = document.getElementById("locations");
+  PIECES.forEach(function (p, i) {
+    var g = el("g", { "class": "loc", role: "button", tabindex: "0", "aria-label": p.no + " " + p.composer + " " + p.title, "data-i": i });
+    var pulse = el("circle", { "class": "pulse", cx: p.x, cy: p.y, r: 17, fill: "none", stroke: "#7a2e1f", "stroke-width": 1 });
+    pulse.style.animationDelay = (i * 450) + "ms";
+    g.appendChild(pulse);
+    g.appendChild(el("circle", { "class": "ring", cx: p.x, cy: p.y, r: 17 }));
+    g.appendChild(el("text", { x: p.x, y: p.y + 6, "text-anchor": "middle", "font-size": 16, fill: "#3b2a1a" }, p.no));
+    g.appendChild(el("text", { x: p.x, y: p.y + 36, "text-anchor": "middle", "font-size": 14, "font-weight": 700, fill: "#3b2a1a" }, p.place));
+    g.appendChild(el("text", { x: p.x, y: p.y + 52, "text-anchor": "middle", "font-size": 11.5, fill: "#6a4e30" }, p.composer));
+    g.addEventListener("click", function () { select(i, true); });
+    g.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(i, true); } });
+    locRoot.appendChild(g);
+  });
+
+  // 曲目卡
+  var cardsRoot = document.getElementById("cards");
+  PIECES.forEach(function (p, i) {
+    var card = document.createElement("section");
+    card.className = "card";
+    card.id = "card" + i;
+    var html = '<button type="button" class="cardbtn" aria-expanded="false" data-i="' + i + '">' +
+      '<span class="num">' + esc(p.no) + '</span><span><span class="ct">' + esc(p.place) + '｜' + esc(p.composer) + '</span>' +
+      '<div class="tt">' + esc(p.title) + '</div><span class="ct">' + esc(p.sub) + '</span></span>' +
+      '<span class="chev">曲解</span></button>' +
+      '<div class="body" hidden><div class="ct">' + esc(p.meta) + '</div><ul class="mv">' +
+      p.movements.map(function (m) { return "<li>" + esc(m) + "</li>"; }).join("") + "</ul>" +
+      (p.moveNote ? '<div class="small">' + esc(p.moveNote) + "</div>" : "") +
+      '<p class="note"><span class="ink">' + esc(p.short) + "</span></p>" +
+      '<div class="more" hidden>' + p.more.map(function (m) { return '<p class="note"><span class="ink">' + esc(m) + "</span></p>"; }).join("") + "</div>" +
+      '<button type="button" class="morebtn" data-i="' + i + '">讀更多</button></div>';
+    card.innerHTML = html;
+    cardsRoot.appendChild(card);
+  });
+  cardsRoot.addEventListener("click", function (e) {
+    var t = e.target;
+    var btn = t.closest ? t.closest("button") : null;
+    if (!btn) return;
+    var i = parseInt(btn.getAttribute("data-i"), 10);
+    if (btn.classList.contains("cardbtn")) select(selected === i ? -1 : i, false);
+    else if (btn.classList.contains("morebtn")) {
+      var more = document.querySelector("#card" + i + " .more");
+      var show = more.hidden;
+      more.hidden = !show;
+      btn.textContent = show ? "收起" : "讀更多";
+      if (show && !reduced) { more.classList.remove("bloom"); void more.offsetWidth; more.classList.add("bloom"); }
+    }
+  });
+
+  function select(i, scroll) {
+    selected = i;
+    PIECES.forEach(function (_, k) {
+      var card = document.getElementById("card" + k);
+      var body = card.querySelector(".body");
+      var on = k === i;
+      card.classList.toggle("on", on);
+      card.querySelector(".cardbtn").setAttribute("aria-expanded", on ? "true" : "false");
+      card.querySelector(".chev").textContent = on ? "收合" : "曲解";
+      if (on && body.hidden) {
+        body.hidden = false;
+        if (!reduced) { body.classList.remove("bloom"); void body.offsetWidth; body.classList.add("bloom"); }
+      } else if (!on) {
+        body.hidden = true;
+        body.classList.remove("bloom");
+      }
+    });
+    var locs = locRoot.querySelectorAll(".loc");
+    for (var k = 0; k < locs.length; k++) locs[k].classList.toggle("on", k === i);
+    if (scroll && i >= 0) {
+      var target = document.getElementById("card" + i);
+      try { target.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" }); } catch (e) { target.scrollIntoView(); }
+    }
+  }
+
+  function toTop() { try { window.scrollTo(0, 0); } catch (e) {} }
+
+  function unlock() {
+    cover.hidden = true;
+    map.hidden = false;
+    map.classList.remove("fold", "unfold", "walk");
+    toTop();
+    if (!reduced) {
+      void map.offsetWidth;
+      map.classList.add("unfold", "walk");
+      // 保險：動畫結束或逾時都回到完全可見的預設狀態
+      window.setTimeout(function () { map.classList.remove("unfold"); }, 1400);
+    }
+  }
+  function closeMap() {
+    select(-1, false);
+    var finish = function () {
+      map.classList.remove("fold", "unfold", "walk");
+      map.hidden = true;
+      cover.hidden = false;
+      if (!reduced) { cover.classList.remove("arrive"); void cover.offsetWidth; cover.classList.add("arrive"); }
+      toTop();
+    };
+    if (reduced) { finish(); return; }
+    map.classList.remove("unfold");
+    map.classList.add("fold");
+    window.setTimeout(finish, 600);
+  }
+  map.addEventListener("animationend", function (e) { if (e.target === map && map.classList.contains("unfold")) map.classList.remove("unfold"); });
+
+  function normalize(s) { return String(s || "").replace(/[\s，,。.、！!「」]/g, "").replace(/鍾重/g, "鄭重"); }
+  var input = document.getElementById("phraseInput");
+  var hint = document.getElementById("hint");
+  function tryTyped() {
+    if (normalize(input.value) === PHRASE) { hint.textContent = ""; unlock(); }
+    else hint.textContent = "這句好像不太對，再試一次，或直接輕觸上面的句子。";
+  }
+  document.getElementById("unlockBtn").addEventListener("click", unlock);
+  document.getElementById("phraseGo").addEventListener("click", tryTyped);
+  input.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.isComposing) tryTyped(); });
+  document.getElementById("closeBtn").addEventListener("click", closeMap);
+})();
+</script>
+</body>
+</html>
